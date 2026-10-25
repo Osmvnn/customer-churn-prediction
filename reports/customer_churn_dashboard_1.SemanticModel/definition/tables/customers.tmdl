@@ -1,0 +1,227 @@
+table customers
+	lineageTag: 6470ffb4-f372-42dd-b1b3-d7f33cdc83d4
+
+	measure 'Total Customers' = COUNTROWS('customers')
+		formatString: 0
+		lineageTag: 39d8ed52-0b9f-49a1-8299-63eb0d8e4e44
+
+	measure 'Churned Customers' = SUM('customers'[Churn Numeric])
+		formatString: 0
+		lineageTag: ac4f890f-c1df-4202-9471-bbe197d6261c
+
+	measure 'Non-Churned Customers' = [Total Customers] - [Churned Customers]
+		formatString: 0
+		lineageTag: e87c04d7-58ec-4315-ad39-8c378cc7f430
+
+	measure 'Churn Rate' = DIVIDE([Churned Customers], [Total Customers])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8272c263-1a67-4ff5-b639-9eb6cdeb9c8b
+
+	measure 'Average Monthly Charges' = AVERAGE('customers'[MonthlyCharges])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c9a31b28-8e92-4a8b-8b94-cb4515ec47c9
+
+	measure 'Average Tenure' = AVERAGE('customers'[tenure])
+		formatString: 0.00
+		lineageTag: 9911289a-3979-462f-bbdc-344476f98fb1
+
+	measure 'Average Total Charges' = AVERAGE('customers'[TotalCharges])
+		lineageTag: 0186a042-559e-464b-994e-92f9499e71e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customerID
+		dataType: string
+		lineageTag: ca330574-1292-4323-aa2d-1ad191989b2f
+		summarizeBy: none
+		sourceColumn: customerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: a2538cb8-b57c-409a-bf0a-170a37de87f3
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeniorCitizen
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dadab59-b9a7-4a3e-bfe5-6ec566b6270b
+		summarizeBy: sum
+		sourceColumn: SeniorCitizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partner
+		dataType: string
+		lineageTag: 4a245800-b36d-4428-9481-83387590f1bc
+		summarizeBy: none
+		sourceColumn: Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependents
+		dataType: string
+		lineageTag: faef1d1b-5fa1-4383-8f78-57ac9323dcd4
+		summarizeBy: none
+		sourceColumn: Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 010b500d-7b0e-41ab-bf31-4684b128e039
+		summarizeBy: sum
+		sourceColumn: tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhoneService
+		dataType: string
+		lineageTag: b0226e02-16cf-4bbf-840f-f88540059766
+		summarizeBy: none
+		sourceColumn: PhoneService
+
+		annotation SummarizationSetBy = Automatic
+
+	column MultipleLines
+		dataType: string
+		lineageTag: d1ca6187-6928-46e7-b149-dabdf8fc3c23
+		summarizeBy: none
+		sourceColumn: MultipleLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternetService
+		dataType: string
+		lineageTag: eb10a53c-9212-466a-bc5d-9eead7d10361
+		summarizeBy: none
+		sourceColumn: InternetService
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnlineSecurity
+		dataType: string
+		lineageTag: d921a4e5-3fc1-4a2b-9785-0ee75e92a7ab
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnlineBackup
+		dataType: string
+		lineageTag: 56181e27-9655-4bc8-b323-8bc79283ed82
+		summarizeBy: none
+		sourceColumn: OnlineBackup
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeviceProtection
+		dataType: string
+		lineageTag: fb4cccbb-cc78-4b7b-8893-3f103de857ab
+		summarizeBy: none
+		sourceColumn: DeviceProtection
+
+		annotation SummarizationSetBy = Automatic
+
+	column TechSupport
+		dataType: string
+		lineageTag: 340ce484-b078-4821-9f25-be1a0e08966c
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+		annotation SummarizationSetBy = Automatic
+
+	column StreamingTV
+		dataType: string
+		lineageTag: 0d642a94-465e-4301-a6ed-8a8de4a345ef
+		summarizeBy: none
+		sourceColumn: StreamingTV
+
+		annotation SummarizationSetBy = Automatic
+
+	column StreamingMovies
+		dataType: string
+		lineageTag: 1e66c278-32f0-426e-a74d-2e5fdf78dca1
+		summarizeBy: none
+		sourceColumn: StreamingMovies
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: d07e278c-88cb-41e2-864a-12b50a11634c
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaperlessBilling
+		dataType: string
+		lineageTag: a41006a7-c040-402f-84c9-514429b9b611
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: b0e8b174-b5d8-4a24-a381-e2db1b1a2d07
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyCharges
+		dataType: double
+		lineageTag: 5cbd6aba-e174-431f-b80c-0b32ffa6fdf1
+		summarizeBy: sum
+		sourceColumn: MonthlyCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalCharges
+		dataType: double
+		lineageTag: 7cc6e140-7933-47a1-a3ca-b8e0a737fadb
+		summarizeBy: sum
+		sourceColumn: TotalCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Churn
+		dataType: string
+		lineageTag: 7e58fdc9-15f2-49c9-878a-5f2127cfcff1
+		summarizeBy: none
+		sourceColumn: Churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Churn Numeric' = IF('customers'[Churn] = "Yes", 1, 0)
+		formatString: 0
+		lineageTag: 69126ff5-804b-49d0-980b-6b5afd966831
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\N01SC\Desktop\data analysis\customer-churn-prediction\data\Telco-Customer-Churn.csv"),[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customerID", type text}, {"gender", type text}, {"SeniorCitizen", Int64.Type}, {"Partner", type text}, {"Dependents", type text}, {"tenure", Int64.Type}, {"PhoneService", type text}, {"MultipleLines", type text}, {"InternetService", type text}, {"OnlineSecurity", type text}, {"OnlineBackup", type text}, {"DeviceProtection", type text}, {"TechSupport", type text}, {"StreamingTV", type text}, {"StreamingMovies", type text}, {"Contract", type text}, {"PaperlessBilling", type text}, {"PaymentMethod", type text}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Churn", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
