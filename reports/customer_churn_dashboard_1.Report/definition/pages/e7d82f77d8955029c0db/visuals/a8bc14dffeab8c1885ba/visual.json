@@ -19,18 +19,6 @@
               {
                 "textRuns": [
                   {
-                    "value": "CUSTOMER RETENTION  /  OVERVIEW",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#53677D"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": "Understand customer churn",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
@@ -44,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Explore customer segments, churn status and billing patterns. Use the filters below to focus the analysis.",
+                    "value": "7,043 telecom customers, 26.5% churned. Month-to-month contracts churn at 42.7% vs 2.8% for two-year contracts, and 47% of customers in their first year churn.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

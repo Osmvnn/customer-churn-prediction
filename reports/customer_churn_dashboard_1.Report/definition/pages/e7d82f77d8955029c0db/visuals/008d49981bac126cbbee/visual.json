@@ -32,24 +32,6 @@
             }
           ]
         },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "customers"
-                    }
-                  },
-                  "Property": "Churn"
-                }
-              },
-              "queryRef": "customers.Churn",
-              "nativeQueryRef": "Churn"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -60,11 +42,11 @@
                       "Entity": "customers"
                     }
                   },
-                  "Property": "Total Customers"
+                  "Property": "Churn Rate"
                 }
               },
-              "queryRef": "customers.Total Customers",
-              "nativeQueryRef": "Total Customers"
+              "queryRef": "customers.Churn Rate",
+              "nativeQueryRef": "Churn Rate"
             }
           ]
         }
@@ -79,7 +61,7 @@
                     "Entity": "customers"
                   }
                 },
-                "Property": "Total Customers"
+                "Property": "Churn Rate"
               }
             },
             "direction": "Descending"
@@ -103,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer count by contract and churn'"
+                  "Value": "'Churn rate by contract'"
                 }
               }
             },
@@ -198,6 +180,113 @@
               "expr": {
                 "Literal": {
                   "Value": "8"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64550'"
+                    }
+                  }
+                }
+              }
+            },
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64550'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#19324D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

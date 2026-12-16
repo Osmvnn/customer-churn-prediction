@@ -2,11 +2,11 @@ table customers
 	lineageTag: 6470ffb4-f372-42dd-b1b3-d7f33cdc83d4
 
 	measure 'Total Customers' = COUNTROWS('customers')
-		formatString: 0
+		formatString: #,0
 		lineageTag: 39d8ed52-0b9f-49a1-8299-63eb0d8e4e44
 
 	measure 'Churned Customers' = SUM('customers'[Churn Numeric])
-		formatString: 0
+		formatString: #,0
 		lineageTag: ac4f890f-c1df-4202-9471-bbe197d6261c
 
 	measure 'Non-Churned Customers' = [Total Customers] - [Churned Customers]
@@ -14,21 +14,20 @@ table customers
 		lineageTag: e87c04d7-58ec-4315-ad39-8c378cc7f430
 
 	measure 'Churn Rate' = DIVIDE([Churned Customers], [Total Customers])
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: 0.0%
 		lineageTag: 8272c263-1a67-4ff5-b639-9eb6cdeb9c8b
 
 	measure 'Average Monthly Charges' = AVERAGE('customers'[MonthlyCharges])
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0.00
 		lineageTag: c9a31b28-8e92-4a8b-8b94-cb4515ec47c9
 
 	measure 'Average Tenure' = AVERAGE('customers'[tenure])
-		formatString: 0.00
+		formatString: 0.0" months"
 		lineageTag: 9911289a-3979-462f-bbdc-344476f98fb1
 
 	measure 'Average Total Charges' = AVERAGE('customers'[TotalCharges])
+		formatString: \$#,0
 		lineageTag: 0186a042-559e-464b-994e-92f9499e71e2
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column customerID
 		dataType: string
@@ -201,6 +200,13 @@ table customers
 		lineageTag: 7e58fdc9-15f2-49c9-878a-5f2127cfcff1
 		summarizeBy: none
 		sourceColumn: Churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Group' = SWITCH(TRUE(), 'customers'[tenure] <= 12, "0-12 months", 'customers'[tenure] <= 24, "13-24 months", 'customers'[tenure] <= 48, "25-48 months", "49-72 months")
+		dataType: string
+		lineageTag: 99366fe0-d307-42c1-918b-e3ef732c04b1
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
