@@ -7,7 +7,7 @@ This project predicts whether a customer is likely to churn using customer accou
 Customer churn is important because losing customers reduces revenue. The goal is to identify customers who are at risk of leaving so the business can take retention actions.
 
 ## Dataset
-The dataset contains customer information such as tenure, contract type, internet service, monthly charges, total charges, payment method, and churn status.
+[IBM Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (7,043 customers, 21 columns). The dataset contains customer information such as tenure, contract type, internet service, monthly charges, total charges, payment method, and churn status.
 
 ## Tools Used
 - Python
@@ -17,6 +17,8 @@ The dataset contains customer information such as tenure, contract type, interne
 - Seaborn
 - scikit-learn
 - Jupyter Notebook
+- SQLite (SQL analysis)
+- Power BI (dashboard)
 
 ## Project Workflow
 - Loaded and cleaned the dataset
@@ -49,8 +51,27 @@ The Balanced Logistic Regression model was selected as the final model because i
 ## Final Model
 Balanced Logistic Regression was chosen because churn recall is important in customer retention. It catches more customers who are likely to leave, even though it creates more false positives.
 
-## How To Run
-Install the required libraries:
+## Project Structure
+```
+├── data/Telco-Customer-Churn.csv          # raw dataset
+├── notebooks/customer-churn-prediction.ipynb  # cleaning, EDA, models, SQL
+├── reports/                               # Power BI project (open customer_churn_dashboard_1.pbip)
+└── requirements.txt
+```
 
-```bash
-pip install -r requirements.txt
+## How To Run
+1. Install the required libraries:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. Open the notebook and run all cells:
+
+   ```bash
+   jupyter notebook notebooks/customer-churn-prediction.ipynb
+   ```
+
+   The SQL section creates `notebooks/customer_churn.db` locally (it is not committed).
+
+3. Open `reports/customer_churn_dashboard_1.pbip` in Power BI Desktop. The data loads directly from this repository's CSV on GitHub, so no file path needs changing (an internet connection is required on first open).
