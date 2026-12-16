@@ -3,6 +3,9 @@
 ## Overview
 This project predicts whether a customer is likely to churn using customer account, service, contract, and billing data.
 
+## Power BI Dashboard
+![Power BI customer churn dashboard](reports/powerbi-dashboard.png)
+
 ## Business Problem
 Customer churn is important because losing customers reduces revenue. The goal is to identify customers who are at risk of leaving so the business can take retention actions.
 
