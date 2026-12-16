@@ -203,17 +203,17 @@ table customers
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Tenure Group' = SWITCH(TRUE(), 'customers'[tenure] <= 12, "0-12 months", 'customers'[tenure] <= 24, "13-24 months", 'customers'[tenure] <= 48, "25-48 months", "49-72 months")
-		dataType: string
-		lineageTag: 99366fe0-d307-42c1-918b-e3ef732c04b1
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Churn Numeric' = IF('customers'[Churn] = "Yes", 1, 0)
 		formatString: 0
 		lineageTag: 69126ff5-804b-49d0-980b-6b5afd966831
 		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Group' = SWITCH(TRUE(), 'customers'[tenure] <= 12, "0-12 months", 'customers'[tenure] <= 24, "13-24 months", 'customers'[tenure] <= 48, "25-48 months", "49-72 months")
+		dataType: string
+		lineageTag: 99366fe0-d307-42c1-918b-e3ef732c04b1
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
@@ -226,8 +226,6 @@ table customers
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customerID", type text}, {"gender", type text}, {"SeniorCitizen", Int64.Type}, {"Partner", type text}, {"Dependents", type text}, {"tenure", Int64.Type}, {"PhoneService", type text}, {"MultipleLines", type text}, {"InternetService", type text}, {"OnlineSecurity", type text}, {"OnlineBackup", type text}, {"DeviceProtection", type text}, {"TechSupport", type text}, {"StreamingTV", type text}, {"StreamingMovies", type text}, {"Contract", type text}, {"PaperlessBilling", type text}, {"PaymentMethod", type text}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Churn", type text}})
 				in
 				    #"Changed Type"
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

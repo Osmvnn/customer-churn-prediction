@@ -1,7 +1,17 @@
 # Customer Churn Prediction
 
-## Overview
-This project predicts whether a customer is likely to churn using customer account, service, contract, and billing data.
+Predicting which telecom customers are likely to leave, and what drives them to leave, using Python, SQL and Power BI.
+
+## Results at a Glance
+- **26.5% of 7,043 customers churned.** The final model (Balanced Logistic Regression) catches **77.6% of churning customers** (churn recall), compared with 54% for the standard model.
+- **Biggest churn drivers:** short tenure, month-to-month contracts, fiber optic internet and electronic check payments.
+- **Strongest retention factors:** long tenure, one- and two-year contracts, and online security.
+
+## Business Recommendations
+1. **Move month-to-month customers to longer contracts.** They churn at 42.7%, compared with 11.3% on one-year and 2.8% on two-year contracts.
+2. **Focus retention on the first year.** 47.4% of customers in their first 12 months churn, falling to 9.5% after four years.
+3. **Review the fiber optic offer.** Fiber customers churn at 41.9% vs 19.0% for DSL; worth checking whether price or service quality is the cause.
+4. **Encourage automatic payments.** Electronic check users churn at 45.3%, compared with about 15–17% for automatic bank transfer and credit card.
 
 ## Power BI Dashboard
 ![Power BI customer churn dashboard](reports/powerbi-dashboard.png)
@@ -34,10 +44,10 @@ Customer churn is important because losing customers reduces revenue. The goal i
 - Selected the best model based on churn recall and F1-score
 
 ## Key Insights
-- Customers with shorter tenure were more likely to churn.
-- Month-to-month contracts showed higher churn.
-- Fiber optic internet customers had higher churn.
-- Electronic check payment method was associated with higher churn.
+- Customers with shorter tenure were more likely to churn (47.4% churn in the first year).
+- Month-to-month contracts showed the highest churn (42.7%).
+- Fiber optic internet customers had higher churn (41.9%).
+- Electronic check was the payment method with the highest churn (45.3%).
 - Contract type, tenure, monthly charges, and total charges were important predictors.
 
 ## Model Results
@@ -54,10 +64,17 @@ The Balanced Logistic Regression model was selected as the final model because i
 ## Final Model
 Balanced Logistic Regression was chosen because churn recall is important in customer retention. It catches more customers who are likely to leave, even though it creates more false positives.
 
+The model's coefficients show what raises (red) and lowers (blue) churn risk:
+
+![Top churn drivers](images/churn-drivers.png)
+
+`TotalCharges` and `MonthlyCharges` overlap with `tenure` (total ≈ tenure × monthly), so their individual signs should not be read on their own.
+
 ## Project Structure
 ```
 ├── data/Telco-Customer-Churn.csv          # raw dataset
 ├── notebooks/customer-churn-prediction.ipynb  # cleaning, EDA, models, SQL
+├── images/                                # charts used in this README
 ├── reports/                               # Power BI project (open customer_churn_dashboard_1.pbip)
 └── requirements.txt
 ```
